@@ -1,23 +1,11 @@
 import numpy as np
-import pandas as pd
+from pathlib import Path
 from sklearn.naive_bayes import GaussianNB
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
+from helpers import read_csv, evaluate_model
 
-
-def read_csv(file_path):
-    """
-    Reads a CSV file and returns its content as a pandas DataFrame.
-
-    Parameters:
-    file_path (str): Path to the CSV file.
-
-    Returns:
-    pd.DataFrame: Loaded data.
-    """
-
-    return data
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 def train_naive_bayes_classifier(X, y):
@@ -31,23 +19,8 @@ def train_naive_bayes_classifier(X, y):
     Returns:
     GaussianNB: Trained Naive Bayes model.
     """
-
+    model = GaussianNB().fit(X, y)
     return model
-
-
-def evaluate_model(y_true, y_pred):
-    """
-    Evaluates the model using various metrics.
-
-    Parameters:
-    y_true (np.array): True target values.
-    y_pred (np.array): Predicted target values.
-
-    Returns:
-    dict: Evaluation metrics (accuracy, precision, recall, F1-score).
-    """
-
-    return {"Accuracy": accuracy, "Precision": precision, "Recall": recall, "F1-Score": f1}
 
 
 def visualize_decision_boundary(X, y, model):
@@ -76,7 +49,7 @@ def visualize_decision_boundary(X, y, model):
 
 if __name__ == "__main__":
     # Step 1: Generate synthetic dataset
-    file_path = "../naive_bayes.csv"
+    file_path = PROJECT_ROOT / "naive_bayes.csv"
 
     # Step 2: Read the dataset
     data = read_csv(file_path)
